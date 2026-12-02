@@ -1,17 +1,13 @@
 package controllers;
 
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.Issue;
-import model.IssueData;
+import model.IssueDto;
 import scene.SceneManager;
 
-import java.sql.Date;
 import java.time.LocalDate;
 
 public class BorrowingHistoryPageController {
@@ -19,25 +15,25 @@ public class BorrowingHistoryPageController {
     BorrowHistoryController borrowHistoryController = new BorrowHistoryController();
 
     @FXML
-    private TableColumn<Issue, String> colmBookTitle;
+    private TableColumn<IssueDto, String> colmBookTitle;
 
     @FXML
-    private TableColumn<Issue, LocalDate> colmDueDate;
+    private TableColumn<IssueDto, LocalDate> colmDueDate;
 
     @FXML
-    private TableColumn<Issue, LocalDate > colmIssueDate;
+    private TableColumn<IssueDto, LocalDate > colmIssueDate;
 
     @FXML
-    private TableColumn<Issue, String> colmMemberID;
+    private TableColumn<IssueDto, String> colmMemberID;
 
     @FXML
-    private TableColumn<Issue, LocalDate> colmReturnDate;
+    private TableColumn<IssueDto, LocalDate> colmReturnDate;
 
     @FXML
-    private TableColumn<Issue, String> colmStatus;
+    private TableColumn<IssueDto, String> colmStatus;
 
     @FXML
-    private TableView<Issue> tblBorrowingHistory;
+    private TableView<IssueDto> tblBorrowingHistory;
 
     @FXML
     public void initialize() {

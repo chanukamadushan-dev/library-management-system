@@ -1,13 +1,13 @@
 package model;
 
-public class Members {
+public class MemberDto {
     private String id;
     private String name;
     private String email;
     private String phone;
     private String address;
 
-    public Members(String id, String name, String email, String phone, String address) {
+    public MemberDto(String id, String name, String email, String phone, String address) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -15,7 +15,7 @@ public class Members {
         this.address = address;
     }
 
-    public Members(String id, String name) {
+    public MemberDto(String id, String name) {
         this.id = id;
         this.name = name;
     }

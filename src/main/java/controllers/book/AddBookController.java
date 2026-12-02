@@ -3,7 +3,7 @@ package controllers.book;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Books;
+import model.BookDto;
 
 import java.sql.*;
 
@@ -44,8 +44,8 @@ public class AddBookController {
         }
     }
 
-    public ObservableList<Books> getAllBooks(){
-        ObservableList<Books> bookList = FXCollections.observableArrayList();
+    public ObservableList<BookDto> getAllBooks(){
+        ObservableList<BookDto> bookList = FXCollections.observableArrayList();
 
         String SQL = "SELECT ISBN, book_title, author, category, publish_year, quantity FROM books ";
 
@@ -54,7 +54,7 @@ public class AddBookController {
             ResultSet resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()){
-                Books book = new Books(
+                BookDto book = new BookDto(
                         resultSet.getString("ISBN"),
                         resultSet.getString("book_title"),
                         resultSet.getString("author"),

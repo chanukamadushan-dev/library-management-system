@@ -8,7 +8,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-import model.Books;
+import model.BookDto;
 import scene.SceneManager;
 
 public class AddBookPageController {
@@ -25,25 +25,25 @@ public class AddBookPageController {
     private Button btnClear;
 
     @FXML
-    public TableView <Books> tblBookDetails;
+    public TableView <BookDto> tblBookDetails;
 
     @FXML
-    private TableColumn<Books, String> clmAuthor;
+    private TableColumn<BookDto, String> clmAuthor;
 
     @FXML
-    private TableColumn<Books, String> clmBookId;
+    private TableColumn<BookDto, String> clmBookId;
 
     @FXML
-    private TableColumn<Books, String> clmBookName;
+    private TableColumn<BookDto, String> clmBookName;
 
     @FXML
-    private TableColumn<Books, String> clmCategory;
+    private TableColumn<BookDto, String> clmCategory;
 
     @FXML
-    private TableColumn<Books, String> clmQuantoty;
+    private TableColumn<BookDto, String> clmQuantoty;
 
     @FXML
-    private TableColumn<Books, String> clmYear;
+    private TableColumn<BookDto, String> clmYear;
 
     @FXML
     private TextField txtAuthor;

@@ -3,8 +3,7 @@ package controllers.dashboard;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Books;
-import model.Issue;
+import model.IssueDto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -99,9 +98,9 @@ public class MainDashboardController {
 
     }
 
-    public ObservableList<Issue> getTableData() {
+    public ObservableList<IssueDto> getTableData() {
 
-        ObservableList<Issue> tableList = FXCollections.observableArrayList();
+        ObservableList<IssueDto> tableList = FXCollections.observableArrayList();
 
         String SQL = "select b. book_title, p.full_name, bw.borrow_date, bw.due_date\n" +
                 "from borrwings bw\n" +
@@ -114,7 +113,7 @@ public class MainDashboardController {
 
             while (resultSet.next()) {
 
-                Issue issue = new Issue(
+                IssueDto issue = new IssueDto(
                         resultSet.getString("b.book_title"),
                         resultSet.getString("p.full_name"),
                         resultSet.getDate("bw.borrow_date").toLocalDate(),

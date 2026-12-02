@@ -1,6 +1,6 @@
 package model;
 
-public class Books {
+public class BookDto {
     private String isbn;
     private String bookName;
     private String author;
@@ -9,8 +9,8 @@ public class Books {
     private String quantity;
 
 
-    public Books(){}
-    public Books(String isbn, String bookName, String author, String category, String year, String quantity) {
+    public BookDto(){}
+    public BookDto(String isbn, String bookName, String author, String category, String year, String quantity) {
         this.isbn = isbn;
         this.bookName = bookName;
         this.author = author;
@@ -19,7 +19,7 @@ public class Books {
         this.quantity = quantity;
     }
 
-    public Books(String isbn, String bookName) {
+    public BookDto(String isbn, String bookName) {
         this.isbn = isbn;
         this.bookName = bookName;
     }

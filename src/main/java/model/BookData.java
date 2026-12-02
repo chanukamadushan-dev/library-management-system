@@ -6,13 +6,13 @@ import javafx.collections.ObservableList;
 
 public class BookData {
 
-    private static ObservableList<Books> bookList = FXCollections.observableArrayList();
+    private static ObservableList<BookDto> bookList = FXCollections.observableArrayList();
 
-    public static void addBook(Books book) {
+    public static void addBook(BookDto book) {
         bookList.add(book);
     }
 
-    public static ObservableList<Books> getBookList(){
+    public static ObservableList<BookDto> getBookList(){
         return bookList;
     }
 }

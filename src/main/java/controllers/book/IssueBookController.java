@@ -3,8 +3,8 @@ package controllers.book;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Books;
-import model.Members;
+import model.BookDto;
+import model.MemberDto;
 
 import java.sql.*;
 //import java.util.Date;
@@ -15,9 +15,9 @@ public class IssueBookController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
-    public ObservableList<Members> getMembeIdAndName(){
+    public ObservableList<MemberDto> getMembeIdAndName(){
 
-        ObservableList<Members> memberList = FXCollections.observableArrayList();
+        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
 
         String SQL = "SELECT member_id, full_name FROM patrons";
 
@@ -27,7 +27,7 @@ public class IssueBookController {
 
             while (resultSet.next()){
 
-                Members member = new Members(
+                MemberDto member = new MemberDto(
                         resultSet.getString("member_id"),
                         resultSet.getString("full_name")
 
@@ -42,9 +42,9 @@ public class IssueBookController {
         return memberList;
     }
 
-    public ObservableList<Books> getBookIdName(){
+    public ObservableList<BookDto> getBookIdName(){
 
-        ObservableList<Books> bookList = FXCollections.observableArrayList();
+        ObservableList<BookDto> bookList = FXCollections.observableArrayList();
 
         String SQL = "SELECT ISBN, book_title FROM books";
 
@@ -54,7 +54,7 @@ public class IssueBookController {
 
             while (resultSet.next()){
 
-                Books book = new Books(
+                BookDto book = new BookDto(
                         resultSet.getString("ISBN"),
                         resultSet.getString("book_title")
                 );
