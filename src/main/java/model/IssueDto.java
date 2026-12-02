@@ -2,13 +2,13 @@ package model;
 
 import java.time.LocalDate;
 
-public class Issue {
+public class IssueDto {
     private int borrowId;
     private String memberId;
     private String bookTitle;
     private String memberName;
-    private Members member;
-    private Books book;
+    private MemberDto member;
+    private BookDto book;
     private String bookId;
 
     private LocalDate issueDate;
@@ -18,7 +18,7 @@ public class Issue {
     private String status;
 
 
-    public Issue(Members member, Books book, LocalDate issueDate, LocalDate dueDate) {
+    public IssueDto(MemberDto member, BookDto book, LocalDate issueDate, LocalDate dueDate) {
         this.member = member;
         this.book = book;
         this.issueDate = issueDate;
@@ -26,7 +26,8 @@ public class Issue {
         this.status = "Borrowed";
     }
 
-    public Issue(String memberId, String bookTitle, LocalDate issueDate, LocalDate dueDate, LocalDate returnDate, String status) {
+    public IssueDto(String memberId, String bookTitle, LocalDate issueDate, LocalDate dueDate,
+                    LocalDate returnDate, String status) {
         this.memberId = memberId;
         this.bookTitle = bookTitle;
         this.issueDate = issueDate;
@@ -35,7 +36,8 @@ public class Issue {
         this.status = status;
     }
 
-    public Issue(int borrowId, String bookTitle, String memberId, String memberName, LocalDate issueDate, LocalDate dueDate) {
+    public IssueDto(int borrowId, String bookTitle, String memberId, String memberName,
+                    LocalDate issueDate, LocalDate dueDate) {
         this.borrowId = borrowId;
         this.bookTitle = bookTitle;
         this.memberId = memberId;
@@ -44,23 +46,23 @@ public class Issue {
         this.dueDate = dueDate;
     }
 
-    public Issue(int borrowId, String bookId) {
+    public IssueDto(int borrowId, String bookId) {
         this.borrowId = borrowId;
         this.bookId = bookId;
     }
 
-    public Issue(String bookTitle, String memberName, LocalDate issueDate, LocalDate dueDate) {
+    public IssueDto(String bookTitle, String memberName, LocalDate issueDate, LocalDate dueDate) {
         this.bookTitle = bookTitle;
         this.memberName = memberName;
         this.issueDate = issueDate;
         this.dueDate = dueDate;
     }
 
-    public Members getMember() {
+    public MemberDto getMember() {
         return member;
     }
 
-    public Books getBook() {
+    public BookDto getBook() {
         return book;
     }
 
@@ -96,11 +98,11 @@ public class Issue {
         return borrowId;
     }
 
-    public void setMember(Members member) {
+    public void setMember(MemberDto member) {
         this.member = member;
     }
 
-    public void setBook(Books book) {
+    public void setBook(BookDto book) {
         this.book = book;
     }
 

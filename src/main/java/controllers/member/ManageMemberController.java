@@ -3,7 +3,7 @@ package controllers.member;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Members;
+import model.MemberDto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -45,9 +45,9 @@ public class ManageMemberController {
         }
     }
 
-    public ObservableList<Members> getAllMembers() {
+    public ObservableList<MemberDto> getAllMembers() {
 
-        ObservableList<Members> memberList = FXCollections.observableArrayList();
+        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
 
         String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons";
         try {
@@ -56,7 +56,7 @@ public class ManageMemberController {
 
             while (resultSet.next()) {
 
-                Members member = new Members(
+                MemberDto member = new MemberDto(
                         resultSet.getString("member_id"),
                         resultSet.getString("full_name"),
                         resultSet.getString("email"),
@@ -74,7 +74,7 @@ public class ManageMemberController {
         return memberList;
     }
 
-    public Members searchMember(String id) {
+    public MemberDto searchMember(String id) {
 
 
         String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons WHERE member_id = ?";
@@ -86,7 +86,7 @@ public class ManageMemberController {
 
             if (resultSet.next()) {
 
-                return new Members(
+                return new MemberDto(
                         resultSet.getString("member_id"),
                         resultSet.getString("full_name"),
                         resultSet.getString("email"),

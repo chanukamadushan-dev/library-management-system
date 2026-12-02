@@ -4,7 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.Members;
+import model.MemberDto;
 import scene.SceneManager;
 
 
@@ -13,7 +13,7 @@ public class ManageMemberPageController {
     ManageMemberController memberController = ManageMemberController.getInstance();
 
 
-    private Members selectedMember;
+    private MemberDto selectedMember;
     @FXML
     private Button btnDeleteMember;
 
@@ -27,22 +27,22 @@ public class ManageMemberPageController {
     private Button btnUpdateMember;
 
     @FXML
-    private TableColumn<Members, String> colmAddress;
+    private TableColumn<MemberDto, String> colmAddress;
 
     @FXML
-    private TableColumn<Members, String> colmEmail;
+    private TableColumn<MemberDto, String> colmEmail;
 
     @FXML
-    private TableColumn<Members, String> colmMemberId;
+    private TableColumn<MemberDto, String> colmMemberId;
 
     @FXML
-    private TableColumn<Members, String> colmMemberName;
+    private TableColumn<MemberDto, String> colmMemberName;
 
     @FXML
-    private TableColumn<Members, String> colmPhoneNumber;
+    private TableColumn<MemberDto, String> colmPhoneNumber;
 
     @FXML
-    private TableView<Members> tblMemberDetails;
+    private TableView<MemberDto> tblMemberDetails;
 
     @FXML
     private TextField txtMemberAddress;
