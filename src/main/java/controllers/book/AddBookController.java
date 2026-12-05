@@ -1,9 +1,14 @@
 package controllers.book;
 
 import db.DBConnection;
+import entity.BookEntity;
+import hibernate.db;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.BookDto;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
 import java.sql.*;
 
@@ -16,33 +21,43 @@ public class AddBookController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
-    public void addBook(
-         String isbn,
-         String bookTitle,
-         String author,
-         String category,
-         int publishYear,
-         int quantity
-    ){
+    public void addBook(BookEntity entity){
 
-        String SQL = "INSERT INTO books VALUES " +
-                            "(?, ?, ?, ?, ?, ?)";
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, isbn);
-            preparedStatement.setString(2, bookTitle);
-            preparedStatement.setString(3, author);
-            preparedStatement.setString(4, category);
-            preparedStatement.setInt(5, publishYear);
-            preparedStatement.setInt(6, quantity);
-
-            preparedStatement.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        session.persist(entity);
+        transaction.commit();
     }
+
+//    public void addBook(
+//         String isbn,
+//         String bookTitle,
+//         String author,
+//         String category,
+//         int publishYear,
+//         int quantity
+//    ){
+//
+//        String SQL = "INSERT INTO books VALUES " +
+//                            "(?, ?, ?, ?, ?, ?)";
+//
+//        try {
+//            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
+//            preparedStatement.setString(1, isbn);
+//            preparedStatement.setString(2, bookTitle);
+//            preparedStatement.setString(3, author);
+//            preparedStatement.setString(4, category);
+//            preparedStatement.setInt(5, publishYear);
+//            preparedStatement.setInt(6, quantity);
+//
+//            preparedStatement.executeUpdate();
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 
     public ObservableList<BookDto> getAllBooks(){
         ObservableList<BookDto> bookList = FXCollections.observableArrayList();

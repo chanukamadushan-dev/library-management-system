@@ -124,14 +124,15 @@ public class AddBookPageController {
         String quantity = txtQuantity.getText();
         int qty = Integer.parseInt(quantity);
 
-        bookController.addBook(
-                txtBookID.getText(),
-                txtBookName.getText(),
-                txtAuthor.getText(),
-                txtCategory.getText(),
-                publishedYEar,
-                qty
-        );
+
+//        bookController.addBook(
+//                txtBookID.getText(),
+//                txtBookName.getText(),
+//                txtAuthor.getText(),
+//                txtCategory.getText(),
+//                publishedYEar,
+//                qty
+//        );
         tblBookDetails.setItems(bookController.getAllBooks());
         System.out.println(bookController);
 
