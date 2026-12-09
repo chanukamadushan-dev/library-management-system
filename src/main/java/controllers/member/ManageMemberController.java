@@ -1,9 +1,14 @@
 package controllers.member;
 
 import db.DBConnection;
+import entity.MemberEntity;
+import hibernate.db;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.MemberDto;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,32 +23,42 @@ public class ManageMemberController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
+    public void addMember(MemberEntity memberEntity){
 
-    public void addMember(
-            String memberId,
-            String memberName,
-            String memberMail,
-            String contact,
-            String address
-    ) {
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
 
-        String SQL = "INSERT INTO patrons(member_id, full_name, email, contact, adress) VALUES " +
-                "(?, ?, ?, ?, ?)";
-
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, memberId);
-            preparedStatement.setString(2, memberName);
-            preparedStatement.setString(3, memberMail);
-            preparedStatement.setString(4, contact);
-            preparedStatement.setString(5, address);
-
-            preparedStatement.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+        session.persist(memberEntity);
+        transaction.commit();
     }
+
+
+//    public void addMember(
+//            String memberId,
+//            String memberName,
+//            String memberMail,
+//            String contact,
+//            String address
+//    ) {
+//
+//        String SQL = "INSERT INTO patrons(member_id, full_name, email, contact, adress) VALUES " +
+//                "(?, ?, ?, ?, ?)";
+//
+//        try {
+//            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
+//            preparedStatement.setString(1, memberId);
+//            preparedStatement.setString(2, memberName);
+//            preparedStatement.setString(3, memberMail);
+//            preparedStatement.setString(4, contact);
+//            preparedStatement.setString(5, address);
+//
+//            preparedStatement.executeUpdate();
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 
     public ObservableList<MemberDto> getAllMembers() {
 
