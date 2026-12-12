@@ -1,5 +1,6 @@
 package controllers.book;
 
+import entity.BookEntity;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -107,32 +108,17 @@ public class AddBookPageController {
 
     @FXML
     void btnBookAdOnAction(ActionEvent event) {
-        /*AddBooks book = new AddBooks(
-                txtBookID.getText(),
-                txtBookName.getText(),
-                txtAuthor.getText(),
-                txtCategory.getText(),
-                txtYear.getText(),
-                txtQuantity.getText()
-        );
 
-        BookData.addBook(book);*/
+        BookEntity entity = new BookEntity();
 
-        String year = txtYear.getText();
-        int publishedYEar = Integer.parseInt(year);
+        entity.setIsbn(txtBookID.getText());
+        entity.setBookName(txtBookName.getText());
+        entity.setCategory(txtCategory.getText());
+        entity.setAuthor(txtAuthor.getText());
+        entity.setYear(txtYear.getText());
+        entity.setQuantity(txtQuantity.getText());
 
-        String quantity = txtQuantity.getText();
-        int qty = Integer.parseInt(quantity);
-
-
-//        bookController.addBook(
-//                txtBookID.getText(),
-//                txtBookName.getText(),
-//                txtAuthor.getText(),
-//                txtCategory.getText(),
-//                publishedYEar,
-//                qty
-//        );
+        bookController.addBook(entity);
         tblBookDetails.setItems(bookController.getAllBooks());
         System.out.println(bookController);
 

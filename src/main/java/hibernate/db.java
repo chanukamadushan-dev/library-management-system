@@ -1,6 +1,7 @@
 package hibernate;
 
 import entity.BookEntity;
+import entity.MemberEntity;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -18,7 +19,8 @@ public class db {
                 .setProperty("hibernate.connection.username", "root")
                 .setProperty("hibernate.connection.password", "2004")
                 .setProperty("hibernate.hbm2ddl.auto", "update")
-                .addAnnotatedClass(BookEntity.class);
+                .addAnnotatedClass(BookEntity.class)
+                .addAnnotatedClass(MemberEntity.class);
 
         sessionFactory = configuration.buildSessionFactory();
     }

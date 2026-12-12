@@ -20,6 +20,6 @@ public class Starter extends Application {
     public void start(Stage stage) throws Exception {
 
         SceneManager.setStage(stage);
-        SceneManager.switchPgae("/view/login/login_page.fxml");
+        SceneManager.switchPgae("/view/main_dashboard.fxml");
     }
 }
