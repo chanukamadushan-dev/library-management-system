@@ -8,12 +8,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.Issue;
+import model.IssueDto;
 import scene.SceneManager;
 
 import java.net.URL;
 import java.time.LocalDate;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class MainDashboardPageController implements Initializable {
@@ -42,16 +41,16 @@ public class MainDashboardPageController implements Initializable {
     private Button btnSignIn;
 
     @FXML
-    private TableColumn<Issue, String> colmBookName;
+    private TableColumn<IssueDto, String> colmBookName;
 
     @FXML
-    private TableColumn<Issue, LocalDate> colmBorrowDt;
+    private TableColumn<IssueDto, LocalDate> colmBorrowDt;
 
     @FXML
-    private TableColumn<Issue, String> colmCustomerName;
+    private TableColumn<IssueDto, String> colmCustomerName;
 
     @FXML
-    private TableColumn<Issue, LocalDate> colmDueDt;
+    private TableColumn<IssueDto, LocalDate> colmDueDt;
 
     @FXML
     private Label lblBorrowedBookCount;
@@ -66,7 +65,7 @@ public class MainDashboardPageController implements Initializable {
     private Label lblTotalMemberCount;
 
     @FXML
-    private TableView<Issue> tblDashboard;
+    private TableView<IssueDto> tblDashboard;
 
 
 

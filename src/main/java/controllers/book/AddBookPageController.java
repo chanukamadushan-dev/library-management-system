@@ -1,5 +1,6 @@
 package controllers.book;
 
+import entity.BookEntity;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,7 +9,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-import model.Books;
+import model.BookDto;
 import scene.SceneManager;
 
 public class AddBookPageController {
@@ -25,25 +26,25 @@ public class AddBookPageController {
     private Button btnClear;
 
     @FXML
-    public TableView <Books> tblBookDetails;
+    public TableView <BookDto> tblBookDetails;
 
     @FXML
-    private TableColumn<Books, String> clmAuthor;
+    private TableColumn<BookDto, String> clmAuthor;
 
     @FXML
-    private TableColumn<Books, String> clmBookId;
+    private TableColumn<BookDto, String> clmBookId;
 
     @FXML
-    private TableColumn<Books, String> clmBookName;
+    private TableColumn<BookDto, String> clmBookName;
 
     @FXML
-    private TableColumn<Books, String> clmCategory;
+    private TableColumn<BookDto, String> clmCategory;
 
     @FXML
-    private TableColumn<Books, String> clmQuantoty;
+    private TableColumn<BookDto, String> clmQuantoty;
 
     @FXML
-    private TableColumn<Books, String> clmYear;
+    private TableColumn<BookDto, String> clmYear;
 
     @FXML
     private TextField txtAuthor;
@@ -107,31 +108,17 @@ public class AddBookPageController {
 
     @FXML
     void btnBookAdOnAction(ActionEvent event) {
-        /*AddBooks book = new AddBooks(
-                txtBookID.getText(),
-                txtBookName.getText(),
-                txtAuthor.getText(),
-                txtCategory.getText(),
-                txtYear.getText(),
-                txtQuantity.getText()
-        );
 
-        BookData.addBook(book);*/
+        BookEntity entity = new BookEntity();
 
-        String year = txtYear.getText();
-        int publishedYEar = Integer.parseInt(year);
+        entity.setIsbn(txtBookID.getText());
+        entity.setBookName(txtBookName.getText());
+        entity.setCategory(txtCategory.getText());
+        entity.setAuthor(txtAuthor.getText());
+        entity.setYear(txtYear.getText());
+        entity.setQuantity(txtQuantity.getText());
 
-        String quantity = txtQuantity.getText();
-        int qty = Integer.parseInt(quantity);
-
-        bookController.addBook(
-                txtBookID.getText(),
-                txtBookName.getText(),
-                txtAuthor.getText(),
-                txtCategory.getText(),
-                publishedYEar,
-                qty
-        );
+        bookController.addBook(entity);
         tblBookDetails.setItems(bookController.getAllBooks());
         System.out.println(bookController);
 

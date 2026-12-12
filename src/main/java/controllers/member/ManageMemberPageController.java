@@ -1,21 +1,23 @@
 package controllers.member;
 
+import entity.MemberEntity;
+import javafx.beans.Observable;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.Members;
+import model.MemberDto;
 import scene.SceneManager;
+
 
 public class ManageMemberPageController {
 
     ManageMemberController memberController = ManageMemberController.getInstance();
 
 
-    private Members selectedMember;
+    private MemberEntity selectedMember;
     @FXML
     private Button btnDeleteMember;
 
@@ -29,22 +31,22 @@ public class ManageMemberPageController {
     private Button btnUpdateMember;
 
     @FXML
-    private TableColumn<Members, String> colmAddress;
+    private TableColumn<MemberDto, String> colmAddress;
 
     @FXML
-    private TableColumn<Members, String> colmEmail;
+    private TableColumn<MemberDto, String> colmEmail;
 
     @FXML
-    private TableColumn<Members, String> colmMemberId;
+    private TableColumn<MemberDto, String> colmMemberId;
 
     @FXML
-    private TableColumn<Members, String> colmMemberName;
+    private TableColumn<MemberDto, String> colmMemberName;
 
     @FXML
-    private TableColumn<Members, String> colmPhoneNumber;
+    private TableColumn<MemberDto, String> colmPhoneNumber;
 
     @FXML
-    private TableView<Members> tblMemberDetails;
+    private TableView<MemberEntity> tblMemberDetails;
 
     @FXML
     private TextField txtMemberAddress;
@@ -66,13 +68,12 @@ public class ManageMemberPageController {
 
     @FXML
     public void initialize() {
-        colmMemberId.setCellValueFactory(new PropertyValueFactory<>("memberId"));
-        colmMemberName.setCellValueFactory(new PropertyValueFactory<>("memberName"));
-        colmEmail.setCellValueFactory(new PropertyValueFactory<>("memberEmail"));
-        colmPhoneNumber.setCellValueFactory(new PropertyValueFactory<>("memberPhone"));
-        colmAddress.setCellValueFactory(new PropertyValueFactory<>("memberAddress"));
+        colmMemberId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colmMemberName.setCellValueFactory(new PropertyValueFactory<>("name"));
+        colmEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+        colmPhoneNumber.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        colmAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
 
-        tblMemberDetails.setItems(memberController.getAllMembers());
     }
 
     @FXML
@@ -123,50 +124,108 @@ public class ManageMemberPageController {
 
     @FXML
     void btnSearchMemberOnAction(ActionEvent event) {
-        if (!(txtSearchMember.getText().isEmpty())) {
-            selectedMember = memberController.searchMember(txtSearchMember.getText());
 
-            if (selectedMember != null) {
-                txtMemberID.setText(selectedMember.getMemberId());
-                txtMemberName.setText(selectedMember.getMemberName());
-                txtMemberMail.setText(selectedMember.getMemberEmail());
-                txtMemberPhone.setText(selectedMember.getMemberPhone());
-                txtMemberAddress.setText(selectedMember.getMemberAddress());
-            }
+        String id = txtSearchMember.getText();
+        if (!(txtSearchMember.getText().isEmpty())) {
+            MemberEntity member = ManageMemberController.getInstance().searchMember(id);
+
+            ObservableList<MemberEntity> list = FXCollections.observableArrayList();
+
+            list.add(member);
+
+            tblMemberDetails.setItems(list);
+
+            txtMemberID.setText(member.getId());
+            txtMemberName.setText(member.getName());
+            txtMemberMail.setText(member.getEmail());
+            txtMemberPhone.setText(member.getPhone());
+            txtMemberAddress.setText(member.getAddress());
+
         }
     }
 
     @FXML
     void btnUpdateMemberOnAction(ActionEvent event) {
-
-        memberController.updateMember(
-                txtMemberID.getText(),
-                txtMemberName.getText(),
-                txtMemberMail.getText(),
-                txtMemberPhone.getText(),
-                txtMemberAddress.getText()
-        );
-
-        tblMemberDetails.setItems(memberController.getAllMembers());
-        tblMemberDetails.refresh();
-
     }
+//
+//        memberController.updateMember(
+//                txtMemberID.getText(),
+//                txtMemberName.getText(),
+//                txtMemberMail.getText(),
+//                txtMemberPhone.getText(),
+//                txtMemberAddress.getText()
+//        );
+//
+//        tblMemberDetails.setItems(memberController.getAllMembers());
+//        tblMemberDetails.refresh();
+//
+//    }
 
     public void btnClearFieldsOnAction(ActionEvent actionEvent) {
         clearField();
     }
 
-    public void btnMemberRegisterOnAction(ActionEvent actionEvent) {
-        memberController.addMember(
-                txtMemberID.getText(),
-                txtMemberName.getText(),
-                txtMemberMail.getText(),
-                txtMemberPhone.getText(),
-                txtMemberAddress.getText()
-        );
-        tblMemberDetails.setItems(memberController.getAllMembers());
-        clearField();
+    public void showError(String message) {
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+
+        alert.setTitle("Validation error");
+        alert.setHeaderText("Invalid member details");
+        alert.setContentText(message);
+
+        alert.showAndWait();
     }
+
+    public void btnMemberRegisterOnAction(ActionEvent actionEvent) {
+    }
+//
+//        MemberEntity entity = new MemberEntity();
+//
+//        String id = txtMemberID.getText().trim();
+//        String name = txtMemberName.getText().trim();
+//        String email = txtMemberMail.getText().trim();
+//        String number = txtMemberPhone.getText().trim();
+//        String address = txtMemberAddress.getText().trim();
+//
+//        entity.setId(id);
+//        entity.setName(name);
+//        entity.setEmail(email);
+//        entity.setPhone(number);
+//        entity.setAddress(address);
+//
+//        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || number.isEmpty() || address.isEmpty()) {
+//            showError("Please fill all fields !");
+//            return;
+//        }
+//
+//        if (memberController.searchMember(id) != null) {
+//
+//            showError("This id already exists");
+//            txtMemberID.requestFocus();
+//            return;
+//        }
+//
+//        if (!name.matches("[\\p{L} ]+")) {
+//            showError("Name can contain letters only");
+//            txtMemberName.requestFocus();
+//            return;
+//        }
+//
+//        if (!number.matches("\\+?[0-9]+")) {
+//            showError("The phone number cannot contain letters");
+//            txtMemberPhone.requestFocus();
+//            return;
+//        }
+//
+//        if (number.length() > 15) {
+//            showError("Phone number cannot exceed 20 characters");
+//
+//            return;
+//        }
+//        memberController.addMember(entity);
+//        tblMemberDetails.setItems(memberController.getAllMembers());
+//        clearField();
+//    }
 
     public void btnBackToHomeOnAction(ActionEvent actionEvent) {
 

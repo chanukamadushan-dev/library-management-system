@@ -3,7 +3,7 @@ package controllers.book;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Issue;
+import model.IssueDto;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -11,9 +11,9 @@ import java.time.LocalDate;
 public class ReturnBookController {
     Connection connection = DBConnection.getInstance().getConnection();
 
-    public ObservableList<Issue> getBorrowBook() {
+    public ObservableList<IssueDto> getBorrowBook() {
 
-        ObservableList<Issue> issueList = FXCollections.observableArrayList();
+        ObservableList<IssueDto> issueList = FXCollections.observableArrayList();
         String SQL = "SELECT borrowing_id, book_id FROM borrwings";
 
         try {
@@ -21,7 +21,7 @@ public class ReturnBookController {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
 
-                Issue issue = new Issue(
+                IssueDto issue = new IssueDto(
                         resultSet.getInt("borrowing_id"),
                         resultSet.getString("book_id")
                 );
@@ -33,8 +33,8 @@ public class ReturnBookController {
         return issueList;
     }
 
-    public ObservableList<Issue> getBorrowData() {
-        ObservableList<Issue> borrowList = FXCollections.observableArrayList();
+    public ObservableList<IssueDto> getBorrowData() {
+        ObservableList<IssueDto> borrowList = FXCollections.observableArrayList();
 
         String SQL = "select bw.borrowing_id, p.member_id, b.book_title, p.full_name, bw.borrow_date, bw.due_date\n" +
                 "from borrwings bw\n" +
@@ -50,7 +50,7 @@ public class ReturnBookController {
 
             while (resultSet.next()) {
 
-                Issue issue = new Issue(
+                IssueDto issue = new IssueDto(
                         resultSet.getInt("bw.borrowing_id"),
                         resultSet.getString("b.book_title"),
                         resultSet.getString("p.member_id"),

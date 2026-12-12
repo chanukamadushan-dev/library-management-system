@@ -5,9 +5,9 @@ import javafx.collections.ObservableList;
 
 public class IssueData {
 
-    public static ObservableList<Issue> issueList = FXCollections.observableArrayList();
+    public static ObservableList<IssueDto> issueList = FXCollections.observableArrayList();
 
-    public static ObservableList<Issue> getIssueList(){
+    public static ObservableList<IssueDto> getIssueList(){
         return issueList;
     }
 }

@@ -1,6 +1,6 @@
 package model;
 
-public class Books {
+public class BookDto {
     private String isbn;
     private String bookName;
     private String author;
@@ -9,8 +9,8 @@ public class Books {
     private String quantity;
 
 
-    public Books(){}
-    public Books(String isbn, String bookName, String author, String category, String year, String quantity) {
+    public BookDto(){}
+    public BookDto(String isbn, String bookName, String author, String category, String year, String quantity) {
         this.isbn = isbn;
         this.bookName = bookName;
         this.author = author;
@@ -19,7 +19,7 @@ public class Books {
         this.quantity = quantity;
     }
 
-    public Books(String isbn, String bookName) {
+    public BookDto(String isbn, String bookName) {
         this.isbn = isbn;
         this.bookName = bookName;
     }
@@ -29,22 +29,49 @@ public class Books {
         return isbn;
     }
 
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
     public String getBookName() {
         return bookName;
+    }
+
+    public void setBookName(String bookName) {
+        this.bookName = bookName;
     }
 
     public String getAuthor() {
         return author;
     }
 
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
     public String getCategory() {
         return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public String getYear() {
         return year;
     }
 
+    public void setYear(String year) {
+        this.year = year;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
 
     @Override
     public String toString() {

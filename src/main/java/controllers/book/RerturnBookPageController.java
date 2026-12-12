@@ -6,7 +6,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import model.Issue;
+import model.IssueDto;
 import scene.SceneManager;
 
 import java.net.URL;
@@ -25,7 +25,7 @@ public class RerturnBookPageController implements Initializable {
     private Button btnSearch;
 
     @FXML
-    private ComboBox<Issue> cmbSearchbyBook;
+    private ComboBox<IssueDto> cmbSearchbyBook;
 
     @FXML
     private Label lblBorrowedDate;
@@ -42,7 +42,7 @@ public class RerturnBookPageController implements Initializable {
     @FXML
     void btnReturnOnAction(ActionEvent event) {
 
-        Issue selectedIssue = cmbSearchbyBook.getValue();
+        IssueDto selectedIssue = cmbSearchbyBook.getValue();
 
         int borrowId = selectedIssue.getBorrowId();
         LocalDate returnDate = LocalDate.now();
@@ -80,7 +80,7 @@ public class RerturnBookPageController implements Initializable {
     @FXML
     private void selectBook() {
 
-        Issue selcetedIssue = cmbSearchbyBook.getValue();
+        IssueDto selcetedIssue = cmbSearchbyBook.getValue();
 
         if (selcetedIssue == null) {
             return;

@@ -21,10 +21,10 @@ public class IssueBookPageController implements Initializable {
     private Button btnIssueBook;
 
     @FXML
-    private ComboBox<Books> cmbSelectBook;
+    private ComboBox<BookDto> cmbSelectBook;
 
     @FXML
-    private ComboBox<Members> cmbSelectMember;
+    private ComboBox<MemberDto> cmbSelectMember;
 
     @FXML
     public DatePicker dpIssueDate;
@@ -51,8 +51,8 @@ public class IssueBookPageController implements Initializable {
     @FXML
     void btnIssueBookOnAction(ActionEvent event) {
 
-        Books selectedBook = cmbSelectBook.getValue();
-        Members selectedMember = cmbSelectMember.getValue();
+        BookDto selectedBook = cmbSelectBook.getValue();
+        MemberDto selectedMember = cmbSelectMember.getValue();
 
         LocalDate borrowDate = dpIssueDate.getValue();
         LocalDate dueDate = dpDueDate.getValue();

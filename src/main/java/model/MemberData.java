@@ -4,14 +4,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class MemberData {
-    private static ObservableList<Members> memberList = FXCollections.observableArrayList();
+    private static ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
 
-    public static void addMembers(Members member) {
+    public static void addMembers(MemberDto member) {
         memberList.add(member);
     }
 
-    public static Members searchMember(String id) {
-        for (Members member : memberList) {
+    public static MemberDto searchMember(String id) {
+        for (MemberDto member : memberList) {
             if (member.getMemberId().equals(id)) {
                 return member;
             }
@@ -19,11 +19,11 @@ public class MemberData {
         }
         return null;
     }
-    public static ObservableList<Members> getMemberList(){
+    public static ObservableList<MemberDto> getMemberList(){
         return memberList;
     }
 
-    public static void deleteMember(Members member) {
+    public static void deleteMember(MemberDto member) {
         memberList.remove(member);
     }
 }

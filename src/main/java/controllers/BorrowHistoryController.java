@@ -3,7 +3,7 @@ package controllers;
 import db.DBConnection;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.Issue;
+import model.IssueDto;
 
 import java.sql.*;
 
@@ -11,9 +11,9 @@ public class BorrowHistoryController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
-    public ObservableList<Issue> getData(){
+    public ObservableList<IssueDto> getData(){
 
-        ObservableList<Issue> borrowList = FXCollections.observableArrayList();
+        ObservableList<IssueDto> borrowList = FXCollections.observableArrayList();
         String SQL = "select  p.member_id, b.book_title, bw.borrow_date, bw.due_date, bw.return_date,\n" +
                 "case \n" +
                 "    when bw.return_date is null then\n" +
@@ -37,7 +37,7 @@ public class BorrowHistoryController {
                 Date sqlIssuDate = resultSet.getDate("bw.borrow_date");
                 Date sqlDueDate = resultSet.getDate("bw.due_date");
                 Date sqlReturnDate = resultSet.getDate("bw.return_date");
-                Issue issue = new Issue(
+                IssueDto issue = new IssueDto(
                         resultSet.getString("p.member_id"),
                         resultSet.getString("b.book_title"),
                         sqlIssuDate != null ? sqlIssuDate.toLocalDate() : null,
