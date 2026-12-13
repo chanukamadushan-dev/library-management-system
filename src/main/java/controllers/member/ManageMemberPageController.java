@@ -117,7 +117,7 @@ public class ManageMemberPageController {
 
     @FXML
     void btnDeleteMemberOnAction(ActionEvent event) {
-        memberController.deleteMember(txtSearchMember.getText());
+        ManageMemberController.getInstance().deleteMember(txtSearchMember.getText());
         clearField();
         tblMemberDetails.refresh();
     }
@@ -146,20 +146,18 @@ public class ManageMemberPageController {
 
     @FXML
     void btnUpdateMemberOnAction(ActionEvent event) {
+
+        ManageMemberController.getInstance().updateMember(
+                txtMemberID.getText(),
+                txtMemberName.getText(),
+                txtMemberMail.getText(),
+                txtMemberPhone.getText(),
+                txtMemberAddress.getText()
+        );
+
+        tblMemberDetails.refresh();
+
     }
-//
-//        memberController.updateMember(
-//                txtMemberID.getText(),
-//                txtMemberName.getText(),
-//                txtMemberMail.getText(),
-//                txtMemberPhone.getText(),
-//                txtMemberAddress.getText()
-//        );
-//
-//        tblMemberDetails.setItems(memberController.getAllMembers());
-//        tblMemberDetails.refresh();
-//
-//    }
 
     public void btnClearFieldsOnAction(ActionEvent actionEvent) {
         clearField();
@@ -177,55 +175,53 @@ public class ManageMemberPageController {
     }
 
     public void btnMemberRegisterOnAction(ActionEvent actionEvent) {
+
+        MemberEntity entity = new MemberEntity();
+
+        String id = txtMemberID.getText().trim();
+        String name = txtMemberName.getText().trim();
+        String email = txtMemberMail.getText().trim();
+        String number = txtMemberPhone.getText().trim();
+        String address = txtMemberAddress.getText().trim();
+
+        entity.setId(id);
+        entity.setName(name);
+        entity.setEmail(email);
+        entity.setPhone(number);
+        entity.setAddress(address);
+
+        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || number.isEmpty() || address.isEmpty()) {
+            showError("Please fill all fields !");
+            return;
+        }
+
+        if (memberController.searchMember(id) != null) {
+
+            showError("This id already exists");
+            txtMemberID.requestFocus();
+            return;
+        }
+
+        if (!name.matches("[\\p{L} ]+")) {
+            showError("Name can contain letters only");
+            txtMemberName.requestFocus();
+            return;
+        }
+
+        if (!number.matches("\\+?[0-9]+")) {
+            showError("The phone number cannot contain letters");
+            txtMemberPhone.requestFocus();
+            return;
+        }
+
+        if (number.length() > 15) {
+            showError("Phone number cannot exceed 20 characters");
+
+            return;
+        }
+        memberController.addMember(entity);
+        clearField();
     }
-//
-//        MemberEntity entity = new MemberEntity();
-//
-//        String id = txtMemberID.getText().trim();
-//        String name = txtMemberName.getText().trim();
-//        String email = txtMemberMail.getText().trim();
-//        String number = txtMemberPhone.getText().trim();
-//        String address = txtMemberAddress.getText().trim();
-//
-//        entity.setId(id);
-//        entity.setName(name);
-//        entity.setEmail(email);
-//        entity.setPhone(number);
-//        entity.setAddress(address);
-//
-//        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || number.isEmpty() || address.isEmpty()) {
-//            showError("Please fill all fields !");
-//            return;
-//        }
-//
-//        if (memberController.searchMember(id) != null) {
-//
-//            showError("This id already exists");
-//            txtMemberID.requestFocus();
-//            return;
-//        }
-//
-//        if (!name.matches("[\\p{L} ]+")) {
-//            showError("Name can contain letters only");
-//            txtMemberName.requestFocus();
-//            return;
-//        }
-//
-//        if (!number.matches("\\+?[0-9]+")) {
-//            showError("The phone number cannot contain letters");
-//            txtMemberPhone.requestFocus();
-//            return;
-//        }
-//
-//        if (number.length() > 15) {
-//            showError("Phone number cannot exceed 20 characters");
-//
-//            return;
-//        }
-//        memberController.addMember(entity);
-//        tblMemberDetails.setItems(memberController.getAllMembers());
-//        clearField();
-//    }
 
     public void btnBackToHomeOnAction(ActionEvent actionEvent) {
 
