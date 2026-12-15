@@ -1,94 +1,103 @@
 package controllers.book;
 
+import controllers.member.ManageMemberController;
 import db.DBConnection;
+import entity.BookEntity;
+import entity.IssueBookEntity;
+import entity.MemberEntity;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.BookDto;
-import model.MemberDto;
+import hibernate.db;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
 import java.sql.*;
 //import java.util.Date;
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.List;
 
 public class IssueBookController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
-    public ObservableList<MemberDto> getMembeIdAndName(){
+    private static IssueBookController instance;
 
-        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
 
-        String SQL = "SELECT member_id, full_name FROM patrons";
-
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            while (resultSet.next()){
-
-                MemberDto member = new MemberDto(
-                        resultSet.getString("member_id"),
-                        resultSet.getString("full_name")
-
-                );
-                memberList.add(member);
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        return memberList;
+    IssueBookController() {
     }
 
-    public ObservableList<BookDto> getBookIdName(){
+    public List<MemberEntity> getMemberIdAndName() {
 
-        ObservableList<BookDto> bookList = FXCollections.observableArrayList();
+        Session session = db.getInstance().getSessionFactory().openSession();
+        String hql = "from MemberEntity";
+        List<MemberEntity> memberEntityList = session.createQuery(hql, MemberEntity.class).getResultList();
 
-        String SQL = "SELECT ISBN, book_title FROM books";
+        return memberEntityList;
+    }
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            ResultSet resultSet = preparedStatement.executeQuery();
+    public List<BookEntity> getBookIdAndName() {
 
-            while (resultSet.next()){
+        Session session = db.getInstance().getSessionFactory().openSession();
+        String hql = "from BookEntity";
+        List<BookEntity> bookEntityList = session.createQuery(hql, BookEntity.class).getResultList();
 
-                BookDto book = new BookDto(
-                        resultSet.getString("ISBN"),
-                        resultSet.getString("book_title")
-                );
-                bookList.add(book);
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        return bookList;
+        return bookEntityList;
     }
 
     public void IssueBook(
-
-            String bookId,
             String memberId,
-            LocalDate borrowDate,
+            String bookId,
+            LocalDate issueDate,
             LocalDate dueDate
+    ) {
 
-    ){
-        String SQL = "INSERT INTO borrwings(book_id, member_id, borrow_date, due_date) " +
-                     "VALUES (?, ?, ?, ?)";
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1,bookId);
-            preparedStatement.setString(2,memberId);
-            preparedStatement.setDate(3, Date.valueOf(borrowDate));
-            preparedStatement.setDate(4, Date.valueOf(dueDate));
-            preparedStatement.executeUpdate();
+        IssueBookEntity issueBookEntity = new IssueBookEntity(
+                memberId,
+                bookId,
+                issueDate,
+                dueDate
+        );
+        session.persist(issueBookEntity);
+        transaction.commit();
+    }
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+
+//    public void IssueBook(
+//
+//            String bookId,
+//            String memberId,
+//            LocalDate borrowDate,
+//            LocalDate dueDate
+//
+//    ){
+//        String SQL = "INSERT INTO borrwings(book_id, member_id, borrow_date, due_date) " +
+//                     "VALUES (?, ?, ?, ?)";
+//
+//        try {
+//            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
+//            preparedStatement.setString(1,bookId);
+//            preparedStatement.setString(2,memberId);
+//            preparedStatement.setDate(3, Date.valueOf(borrowDate));
+//            preparedStatement.setDate(4, Date.valueOf(dueDate));
+//            preparedStatement.executeUpdate();
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//
+//    }
+
+    public static IssueBookController getInstance() {
+        if (instance == null) {
+            instance = new IssueBookController();
         }
-
+        return instance;
     }
 }
