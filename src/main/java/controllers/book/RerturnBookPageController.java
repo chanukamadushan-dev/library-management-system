@@ -1,5 +1,8 @@
 package controllers.book;
 
+import entity.IssueBookEntity;
+import entity.MemberEntity;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -7,10 +10,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import model.IssueDto;
+import model.MemberDto;
 import scene.SceneManager;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class RerturnBookPageController implements Initializable {
@@ -52,7 +57,9 @@ public class RerturnBookPageController implements Initializable {
                 returnDate
         );
         clearFields();
-       cmbSearchbyBook.setItems(controller.getBorrowData());
+//       cmbSearchbyBook.setItems(controller.getBorrowData());
+        List<IssueDto> member = controller.getBorrowData();
+        cmbSearchbyBook.getItems().setAll(member);
     }
 
     @FXML
@@ -101,6 +108,12 @@ public class RerturnBookPageController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        cmbSearchbyBook.setItems(controller.getBorrowData());
+        List<IssueDto> member = controller.getBorrowData();
+
+        if (member != null) {
+            cmbSearchbyBook.getItems().setAll(member);
+        } else {
+            System.out.println("Borrow data is NULL!");
+        }
     }
 }

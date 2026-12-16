@@ -65,8 +65,8 @@ public class IssueBookPageController implements Initializable {
         String memberId = selectedMember.getId();
 
         controller.IssueBook(
-                bookId,
                 memberId,
+                bookId,
                 borrowDate,
                 dueDate
         );

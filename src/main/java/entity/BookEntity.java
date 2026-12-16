@@ -1,5 +1,6 @@
 package entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -9,7 +10,8 @@ import jakarta.persistence.Table;
 public class BookEntity {
 
     @Id
-    private String isbn;
+    @Column(name = "isbn")
+    private String bookId;
     private String bookName;
     private String author;
     private String category;
@@ -18,8 +20,8 @@ public class BookEntity {
 
 
     public BookEntity(){}
-    public BookEntity(String isbn, String bookName, String author, String category, String year, String quantity) {
-        this.isbn = isbn;
+    public BookEntity(String bookId, String bookName, String author, String category, String year, String quantity) {
+        this.bookId = bookId;
         this.bookName = bookName;
         this.author = author;
         this.category = category;
@@ -27,17 +29,17 @@ public class BookEntity {
         this.quantity = quantity;
     }
 
-    public BookEntity(String isbn, String bookName) {
-        this.isbn = isbn;
+    public BookEntity(String bookId, String bookName) {
+        this.bookId = bookId;
         this.bookName = bookName;
     }
 
     public String getIsbn() {
-        return isbn;
+        return bookId;
     }
 
-    public void setIsbn(String isbn) {
-        this.isbn = isbn;
+    public void setIsbn(String bookId) {
+        this.bookId = bookId;
     }
 
     public String getBookName() {
@@ -82,6 +84,6 @@ public class BookEntity {
 
     @Override
     public String toString() {
-        return isbn +" - "+bookName;
+        return bookId +" - "+bookName;
     }
 }
