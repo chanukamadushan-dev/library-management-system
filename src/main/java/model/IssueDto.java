@@ -27,6 +27,15 @@ public class IssueDto {
     }
 
     public IssueDto(String memberId, String bookTitle, LocalDate issueDate, LocalDate dueDate,
+                    LocalDate returnDate) {
+        this.memberId = memberId;
+        this.bookTitle = bookTitle;
+        this.issueDate = issueDate;
+        this.dueDate = dueDate;
+        this.returnDate = returnDate;
+    }
+
+    public IssueDto(String memberId, String bookTitle, LocalDate issueDate, LocalDate dueDate,
                     LocalDate returnDate, String status) {
         this.memberId = memberId;
         this.bookTitle = bookTitle;
@@ -36,12 +45,11 @@ public class IssueDto {
         this.status = status;
     }
 
-    public IssueDto(int borrowId, String bookTitle, String memberId, String memberName,
-                    LocalDate issueDate, LocalDate dueDate) {
+    public IssueDto(int borrowId, String bookTitle, String memberName, String memberId, LocalDate issueDate, LocalDate dueDate) {
         this.borrowId = borrowId;
         this.bookTitle = bookTitle;
-        this.memberId = memberId;
         this.memberName = memberName;
+        this.memberId = memberId;
         this.issueDate = issueDate;
         this.dueDate = dueDate;
     }

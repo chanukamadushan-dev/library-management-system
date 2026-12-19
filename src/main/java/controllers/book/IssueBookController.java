@@ -26,8 +26,9 @@ public class IssueBookController {
     private static IssueBookController instance;
 
 
-    IssueBookController() {
+    public IssueBookController() {
     }
+
 
     public List<MemberEntity> getMemberIdAndName() {
 

@@ -16,11 +16,11 @@ public class BookEntity {
     private String author;
     private String category;
     private String year;
-    private String quantity;
+    private Integer quantity;
 
 
     public BookEntity(){}
-    public BookEntity(String bookId, String bookName, String author, String category, String year, String quantity) {
+    public BookEntity(String bookId, String bookName, String author, String category, String year, Integer quantity) {
         this.bookId = bookId;
         this.bookName = bookName;
         this.author = author;
@@ -74,11 +74,11 @@ public class BookEntity {
         this.year = year;
     }
 
-    public String getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(String quantity) {
+    public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
 

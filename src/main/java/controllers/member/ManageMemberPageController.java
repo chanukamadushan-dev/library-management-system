@@ -11,6 +11,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import model.MemberDto;
 import scene.SceneManager;
 
+import java.util.List;
+
 
 public class ManageMemberPageController {
 
@@ -74,6 +76,9 @@ public class ManageMemberPageController {
         colmPhoneNumber.setCellValueFactory(new PropertyValueFactory<>("phone"));
         colmAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
 
+        List<MemberEntity> members = ManageMemberController.getInstance().getAllMembers();
+        tblMemberDetails.getItems().setAll(members);
+
     }
 
     @FXML
@@ -119,7 +124,7 @@ public class ManageMemberPageController {
     void btnDeleteMemberOnAction(ActionEvent event) {
         ManageMemberController.getInstance().deleteMember(txtSearchMember.getText());
         clearField();
-        tblMemberDetails.refresh();
+        initialize();
     }
 
     @FXML
@@ -129,6 +134,9 @@ public class ManageMemberPageController {
         if (!(txtSearchMember.getText().isEmpty())) {
             MemberEntity member = ManageMemberController.getInstance().searchMember(id);
 
+            if(member == null){
+                showError("This id not registered");
+            }
             ObservableList<MemberEntity> list = FXCollections.observableArrayList();
 
             list.add(member);
@@ -141,6 +149,8 @@ public class ManageMemberPageController {
             txtMemberPhone.setText(member.getPhone());
             txtMemberAddress.setText(member.getAddress());
 
+        }else{
+            showError("Please enter id");
         }
     }
 
@@ -155,7 +165,7 @@ public class ManageMemberPageController {
                 txtMemberAddress.getText()
         );
 
-        tblMemberDetails.refresh();
+        initialize();
 
     }
 
@@ -221,6 +231,7 @@ public class ManageMemberPageController {
         }
         memberController.addMember(entity);
         clearField();
+        initialize();
     }
 
     public void btnBackToHomeOnAction(ActionEvent actionEvent) {

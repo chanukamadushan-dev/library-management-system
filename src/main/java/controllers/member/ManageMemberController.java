@@ -15,6 +15,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.LinkedHashSet;
+import java.util.List;
 
 public class ManageMemberController {
     private static ManageMemberController instance;
@@ -37,35 +39,43 @@ public class ManageMemberController {
         transaction.commit();
     }
 
+    public List<MemberEntity> getAllMembers(){
 
-    public ObservableList<MemberDto> getAllMembers() {
+        Session session = db.getInstance().getSessionFactory().openSession();
+        String hql = "from MemberEntity";
+        List<MemberEntity> memberEntityList = session.createQuery(hql, MemberEntity.class).getResultList();
 
-        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
-
-        String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            while (resultSet.next()) {
-
-                MemberDto member = new MemberDto(
-                        resultSet.getString("member_id"),
-                        resultSet.getString("full_name"),
-                        resultSet.getString("email"),
-                        resultSet.getString("contact"),
-                        resultSet.getString("adress")
-                );
-
-                memberList.add(member);
-            }
-
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return memberList;
+        return memberEntityList;
     }
+
+//    public ObservableList<MemberDto> getAllMembers() {
+//
+//        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
+//
+//        String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons";
+//        try {
+//            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
+//            ResultSet resultSet = preparedStatement.executeQuery();
+//
+//            while (resultSet.next()) {
+//
+//                MemberDto member = new MemberDto(
+//                        resultSet.getString("member_id"),
+//                        resultSet.getString("full_name"),
+//                        resultSet.getString("email"),
+//                        resultSet.getString("contact"),
+//                        resultSet.getString("adress")
+//                );
+//
+//                memberList.add(member);
+//            }
+//
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return memberList;
+//    }
 
     public MemberEntity searchMember(String id) {
 

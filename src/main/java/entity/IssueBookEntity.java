@@ -12,10 +12,10 @@ public class IssueBookEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int borrowId;
 
-        private String memberId;
-        private String bookId;
-        private LocalDate issueDate;
-        private LocalDate dueDate;
+    private String memberId;
+    private String bookId;
+    private LocalDate issueDate;
+    private LocalDate dueDate;
     private LocalDate returnDate;
 
     public IssueBookEntity() {
@@ -27,6 +27,7 @@ public class IssueBookEntity {
         this.issueDate = issueDate;
         this.dueDate = dueDate;
     }
+
 
     public IssueBookEntity(int borrowId, String memberId, String bookId, LocalDate issueDate, LocalDate dueDate, LocalDate returnDate) {
         this.borrowId = borrowId;
@@ -87,13 +88,6 @@ public class IssueBookEntity {
 
     @Override
     public String toString() {
-        return "IssueBook{" +
-                "borrowId=" + borrowId +
-                ", memberId='" + memberId + '\'' +
-                ", bookId='" + bookId + '\'' +
-                ", issueDate=" + issueDate +
-                ", dueDate=" + dueDate +
-                ", returnDate=" + returnDate +
-                '}';
+        return borrowId +" - "+bookId ;
     }
 }

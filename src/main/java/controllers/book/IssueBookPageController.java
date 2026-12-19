@@ -10,7 +10,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import model.*;
 import scene.SceneManager;
-
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.List;

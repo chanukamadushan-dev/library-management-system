@@ -57,7 +57,6 @@ public class RerturnBookPageController implements Initializable {
                 returnDate
         );
         clearFields();
-//       cmbSearchbyBook.setItems(controller.getBorrowData());
         List<IssueDto> member = controller.getBorrowData();
         cmbSearchbyBook.getItems().setAll(member);
     }
