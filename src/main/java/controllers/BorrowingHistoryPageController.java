@@ -9,6 +9,7 @@ import model.IssueDto;
 import scene.SceneManager;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class BorrowingHistoryPageController {
 
@@ -46,7 +47,8 @@ public class BorrowingHistoryPageController {
         colmStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
 
-        tblBorrowingHistory.setItems(borrowHistoryController.getData());
+        List<IssueDto> borrowing = borrowHistoryController.getData();
+        tblBorrowingHistory.getItems().setAll(borrowing);
 
     }
 

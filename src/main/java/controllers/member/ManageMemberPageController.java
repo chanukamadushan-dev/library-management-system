@@ -11,6 +11,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import model.MemberDto;
 import scene.SceneManager;
 
+import java.util.List;
+
 
 public class ManageMemberPageController {
 
@@ -74,6 +76,9 @@ public class ManageMemberPageController {
         colmPhoneNumber.setCellValueFactory(new PropertyValueFactory<>("phone"));
         colmAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
 
+        List<MemberEntity> members = ManageMemberController.getInstance().getAllMembers();
+        tblMemberDetails.getItems().setAll(members);
+
     }
 
     @FXML
@@ -117,9 +122,9 @@ public class ManageMemberPageController {
 
     @FXML
     void btnDeleteMemberOnAction(ActionEvent event) {
-        memberController.deleteMember(txtSearchMember.getText());
+        ManageMemberController.getInstance().deleteMember(txtSearchMember.getText());
         clearField();
-        tblMemberDetails.refresh();
+        initialize();
     }
 
     @FXML
@@ -129,6 +134,9 @@ public class ManageMemberPageController {
         if (!(txtSearchMember.getText().isEmpty())) {
             MemberEntity member = ManageMemberController.getInstance().searchMember(id);
 
+            if(member == null){
+                showError("This id not registered");
+            }
             ObservableList<MemberEntity> list = FXCollections.observableArrayList();
 
             list.add(member);
@@ -141,25 +149,25 @@ public class ManageMemberPageController {
             txtMemberPhone.setText(member.getPhone());
             txtMemberAddress.setText(member.getAddress());
 
+        }else{
+            showError("Please enter id");
         }
     }
 
     @FXML
     void btnUpdateMemberOnAction(ActionEvent event) {
+
+        ManageMemberController.getInstance().updateMember(
+                txtMemberID.getText(),
+                txtMemberName.getText(),
+                txtMemberMail.getText(),
+                txtMemberPhone.getText(),
+                txtMemberAddress.getText()
+        );
+
+        initialize();
+
     }
-//
-//        memberController.updateMember(
-//                txtMemberID.getText(),
-//                txtMemberName.getText(),
-//                txtMemberMail.getText(),
-//                txtMemberPhone.getText(),
-//                txtMemberAddress.getText()
-//        );
-//
-//        tblMemberDetails.setItems(memberController.getAllMembers());
-//        tblMemberDetails.refresh();
-//
-//    }
 
     public void btnClearFieldsOnAction(ActionEvent actionEvent) {
         clearField();
@@ -177,55 +185,54 @@ public class ManageMemberPageController {
     }
 
     public void btnMemberRegisterOnAction(ActionEvent actionEvent) {
+
+        MemberEntity entity = new MemberEntity();
+
+        String id = txtMemberID.getText().trim();
+        String name = txtMemberName.getText().trim();
+        String email = txtMemberMail.getText().trim();
+        String number = txtMemberPhone.getText().trim();
+        String address = txtMemberAddress.getText().trim();
+
+        entity.setId(id);
+        entity.setName(name);
+        entity.setEmail(email);
+        entity.setPhone(number);
+        entity.setAddress(address);
+
+        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || number.isEmpty() || address.isEmpty()) {
+            showError("Please fill all fields !");
+            return;
+        }
+
+        if (memberController.searchMember(id) != null) {
+
+            showError("This id already exists");
+            txtMemberID.requestFocus();
+            return;
+        }
+
+        if (!name.matches("[\\p{L} ]+")) {
+            showError("Name can contain letters only");
+            txtMemberName.requestFocus();
+            return;
+        }
+
+        if (!number.matches("\\+?[0-9]+")) {
+            showError("The phone number cannot contain letters");
+            txtMemberPhone.requestFocus();
+            return;
+        }
+
+        if (number.length() > 15) {
+            showError("Phone number cannot exceed 20 characters");
+
+            return;
+        }
+        memberController.addMember(entity);
+        clearField();
+        initialize();
     }
-//
-//        MemberEntity entity = new MemberEntity();
-//
-//        String id = txtMemberID.getText().trim();
-//        String name = txtMemberName.getText().trim();
-//        String email = txtMemberMail.getText().trim();
-//        String number = txtMemberPhone.getText().trim();
-//        String address = txtMemberAddress.getText().trim();
-//
-//        entity.setId(id);
-//        entity.setName(name);
-//        entity.setEmail(email);
-//        entity.setPhone(number);
-//        entity.setAddress(address);
-//
-//        if (id.isEmpty() || name.isEmpty() || email.isEmpty() || number.isEmpty() || address.isEmpty()) {
-//            showError("Please fill all fields !");
-//            return;
-//        }
-//
-//        if (memberController.searchMember(id) != null) {
-//
-//            showError("This id already exists");
-//            txtMemberID.requestFocus();
-//            return;
-//        }
-//
-//        if (!name.matches("[\\p{L} ]+")) {
-//            showError("Name can contain letters only");
-//            txtMemberName.requestFocus();
-//            return;
-//        }
-//
-//        if (!number.matches("\\+?[0-9]+")) {
-//            showError("The phone number cannot contain letters");
-//            txtMemberPhone.requestFocus();
-//            return;
-//        }
-//
-//        if (number.length() > 15) {
-//            showError("Phone number cannot exceed 20 characters");
-//
-//            return;
-//        }
-//        memberController.addMember(entity);
-//        tblMemberDetails.setItems(memberController.getAllMembers());
-//        clearField();
-//    }
 
     public void btnBackToHomeOnAction(ActionEvent actionEvent) {
 

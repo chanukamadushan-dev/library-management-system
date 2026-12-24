@@ -1,5 +1,7 @@
 package controllers.book;
 
+import entity.BookEntity;
+import entity.MemberEntity;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -8,12 +10,13 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import model.*;
 import scene.SceneManager;
-
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class IssueBookPageController implements Initializable {
+
 
     IssueBookController controller = new IssueBookController();
 
@@ -21,10 +24,10 @@ public class IssueBookPageController implements Initializable {
     private Button btnIssueBook;
 
     @FXML
-    private ComboBox<BookDto> cmbSelectBook;
+    private ComboBox<BookEntity> cmbSelectBook;
 
     @FXML
-    private ComboBox<MemberDto> cmbSelectMember;
+    private ComboBox<MemberEntity> cmbSelectMember;
 
     @FXML
     public DatePicker dpIssueDate;
@@ -51,18 +54,18 @@ public class IssueBookPageController implements Initializable {
     @FXML
     void btnIssueBookOnAction(ActionEvent event) {
 
-        BookDto selectedBook = cmbSelectBook.getValue();
-        MemberDto selectedMember = cmbSelectMember.getValue();
+        BookEntity selectedBook = cmbSelectBook.getValue();
+        MemberEntity selectedMember = cmbSelectMember.getValue();
 
         LocalDate borrowDate = dpIssueDate.getValue();
         LocalDate dueDate = dpDueDate.getValue();
 
         String bookId = selectedBook.getIsbn();
-        String memberId = selectedMember.getMemberId();
+        String memberId = selectedMember.getId();
 
         controller.IssueBook(
-                bookId,
                 memberId,
+                bookId,
                 borrowDate,
                 dueDate
         );
@@ -82,8 +85,10 @@ public class IssueBookPageController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        cmbSelectBook.setItems(controller.getBookIdName());
-        cmbSelectMember.setItems(controller.getMembeIdAndName());
+        List<BookEntity> book = controller.getBookIdAndName();
+        cmbSelectBook.getItems().setAll(book);
+        List<MemberEntity> member = controller.getMemberIdAndName();
+        cmbSelectMember.getItems().setAll(member);
     }
 
     public void btnBackToHomeOnAction(ActionEvent actionEvent) {

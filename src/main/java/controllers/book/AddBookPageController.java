@@ -111,12 +111,13 @@ public class AddBookPageController {
 
         BookEntity entity = new BookEntity();
 
+        int qty = Integer.parseInt(txtQuantity.getText());
         entity.setIsbn(txtBookID.getText());
         entity.setBookName(txtBookName.getText());
         entity.setCategory(txtCategory.getText());
         entity.setAuthor(txtAuthor.getText());
         entity.setYear(txtYear.getText());
-        entity.setQuantity(txtQuantity.getText());
+        entity.setQuantity(qty);
 
         bookController.addBook(entity);
         tblBookDetails.setItems(bookController.getAllBooks());
