@@ -1,14 +1,22 @@
 package controllers.member;
 
 import db.DBConnection;
+import entity.MemberEntity;
+import hibernate.db;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.MemberDto;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 
+import java.lang.reflect.Member;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.LinkedHashSet;
+import java.util.List;
 
 public class ManageMemberController {
     private static ManageMemberController instance;
@@ -18,128 +26,114 @@ public class ManageMemberController {
 
     Connection connection = DBConnection.getInstance().getConnection();
 
-
-    public void addMember(
-            String memberId,
-            String memberName,
-            String memberMail,
-            String contact,
-            String address
-    ) {
-
-        String SQL = "INSERT INTO patrons(member_id, full_name, email, contact, adress) VALUES " +
-                "(?, ?, ?, ?, ?)";
-
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, memberId);
-            preparedStatement.setString(2, memberName);
-            preparedStatement.setString(3, memberMail);
-            preparedStatement.setString(4, contact);
-            preparedStatement.setString(5, address);
-
-            preparedStatement.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    private void ManageMemberController() {
     }
 
-    public ObservableList<MemberDto> getAllMembers() {
+    public void addMember(MemberEntity memberEntity) {
 
-        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
 
-        String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            while (resultSet.next()) {
-
-                MemberDto member = new MemberDto(
-                        resultSet.getString("member_id"),
-                        resultSet.getString("full_name"),
-                        resultSet.getString("email"),
-                        resultSet.getString("contact"),
-                        resultSet.getString("adress")
-                );
-
-                memberList.add(member);
-            }
-
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return memberList;
+        session.persist(memberEntity);
+        transaction.commit();
     }
 
-    public MemberDto searchMember(String id) {
+    public List<MemberEntity> getAllMembers(){
 
+        Session session = db.getInstance().getSessionFactory().openSession();
+        String hql = "from MemberEntity";
+        List<MemberEntity> memberEntityList = session.createQuery(hql, MemberEntity.class).getResultList();
 
-        String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons WHERE member_id = ?";
+        return memberEntityList;
+    }
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, id);
-            ResultSet resultSet = preparedStatement.executeQuery();
+//    public ObservableList<MemberDto> getAllMembers() {
+//
+//        ObservableList<MemberDto> memberList = FXCollections.observableArrayList();
+//
+//        String SQL = "SELECT member_id, full_name, email, contact, adress FROM patrons";
+//        try {
+//            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
+//            ResultSet resultSet = preparedStatement.executeQuery();
+//
+//            while (resultSet.next()) {
+//
+//                MemberDto member = new MemberDto(
+//                        resultSet.getString("member_id"),
+//                        resultSet.getString("full_name"),
+//                        resultSet.getString("email"),
+//                        resultSet.getString("contact"),
+//                        resultSet.getString("adress")
+//                );
+//
+//                memberList.add(member);
+//            }
+//
+//
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
+//        return memberList;
+//    }
 
-            if (resultSet.next()) {
+    public MemberEntity searchMember(String id) {
 
-                return new MemberDto(
-                        resultSet.getString("member_id"),
-                        resultSet.getString("full_name"),
-                        resultSet.getString("email"),
-                        resultSet.getString("contact"),
-                        resultSet.getString("adress")
+        Session session = db.getInstance().getSessionFactory().openSession();
 
-                );
+        MemberEntity member = session.find(MemberEntity.class, id);
 
-            }
+        session.close();
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return null;
+        return member;
     }
 
     public void updateMember(
-            String memberId,
-            String memberName,
-            String memberMail,
-            String contact,
+            String id,
+            String name,
+            String email,
+            String phone,
             String address
+
     ) {
-        String SQL = "UPDATE patrons " +
-                     "SET  full_name = ?, email = ?, contact = ?, adress = ? " +
-                     "WHERE member_id = ?";
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, memberName);
-            preparedStatement.setString(2, memberMail);
-            preparedStatement.setString(3, contact);
-            preparedStatement.setString(4, address);
-            preparedStatement.setString(5, memberId);
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
 
-            preparedStatement.executeUpdate();
+//        String updateSql = "Update MemberEntity set name = ?1, email = ?2, phone = ?3, address = ?4 where id = ?5";
+//        int updatedQ = session.createQuery(updateSql)
+//                .setParameter(1, name)
+//                .setParameter(2, email)
+//                .setParameter(3, phone)
+//                .setParameter(4, address)
+//                .setParameter(5, id)
+//                .executeUpdate();
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+
+        MemberEntity member = session.get(MemberEntity.class, id);
+        member.setName(name);
+        member.setEmail(email);
+        member.setPhone(phone);
+        member.setAddress(address);
+
+
+        transaction.commit();
     }
 
-    public void deleteMember(String id){
 
-        String SQL = "DELETE FROM patrons WHERE member_id = ?";
+    public void deleteMember(String id) {
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(SQL);
-            preparedStatement.setString(1, id);
-            preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        SessionFactory sessionFactory = db.getInstance().getSessionFactory();
+        Session session = sessionFactory.openSession();
+        Transaction transaction = session.beginTransaction();
+
+        MemberEntity member = session.get(MemberEntity.class, id);
+        if (member != null){
+            session.remove(member);
         }
+
+        transaction.commit();
     }
 
     public static ManageMemberController getInstance() {
