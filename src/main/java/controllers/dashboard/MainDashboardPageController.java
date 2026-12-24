@@ -1,6 +1,7 @@
 package controllers.dashboard;
 
 import controllers.member.ManageMemberController;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -14,6 +15,7 @@ import scene.SceneManager;
 
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class MainDashboardPageController implements Initializable {
@@ -118,15 +120,16 @@ public class MainDashboardPageController implements Initializable {
 
         lblTotalBookCount.setText(String.valueOf(MainDashboardController.getInstance().bookCount()));
         lblTotalMemberCount.setText(String.valueOf(MainDashboardController.getInstance().memberCount()));
-//        lblBorrowedBookCount.setText(String.valueOf(borrowedBookCount));
-//        lblOverDueCount.setText(String.valueOf(overdueBookCount));
+        lblBorrowedBookCount.setText(String.valueOf(MainDashboardController.getInstance().borrowedBookCount()));
+        lblOverDueCount.setText(String.valueOf(MainDashboardController.getInstance().overDueBookCount()));
 
         colmBookName.setCellValueFactory(new PropertyValueFactory<>("bookTitle"));
         colmCustomerName.setCellValueFactory(new PropertyValueFactory<>("memberName"));
         colmBorrowDt.setCellValueFactory(new PropertyValueFactory<>("issueDate"));
         colmDueDt.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
 
-        tblDashboard.setItems(dashboardController.getTableData());
+        List<IssueDto> tableList = MainDashboardController.getInstance().getTableData();
+        tblDashboard.getItems().setAll(tableList);
 
     }
 }

@@ -55,13 +55,6 @@ public class ReturnBookController {
             List<IssueDto> list = session
                     .createQuery(hql, IssueDto.class)
                     .getResultList();
-
-//            System.out.println("Book JOIN Records: " + list.size());
-//
-//            for (IssueDto dto : list) {
-//                System.out.println(dto);
-//            }
-
             return list;
         }
     }
